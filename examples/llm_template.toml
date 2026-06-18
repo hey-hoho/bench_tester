@@ -1,0 +1,33 @@
+
+# LLM 通用模板：同一文件支持 DeepSeek / Ollama
+# 使用方式：保留一组为生效配置，另一组整段注释掉
+
+[run]
+concurrency = [1, 2, 3]
+total_requests = 5
+timeout_seconds = 120
+retries = 0
+pause_seconds_between_levels = 60
+output_dir = "reports/llm_ollama"
+
+[target]
+type = "llm"
+
+[target.llm]
+
+# ---------------- DeepSeek (openai_compatible) ----------------
+# mode = "openai_compatible"
+# url = "https://api.deepseek.com/chat/completions"
+# api_key = "sk-xxx"
+# model_name = "deepseek-chat"
+# questions = "llm_questions.csv"  # CSV 文件路径：每行一个问题，运行时随机抽取
+# stream = true
+# think = false
+
+# ---------------- Ollama ----------------
+mode = "ollama"
+url = "http://x.x.x.x:11434/api/generate"
+model_name = "qwen3.5:4b"
+questions = "llm_questions.csv"  # CSV 文件路径：每行一个问题，运行时随机抽取
+stream = true
+think = false

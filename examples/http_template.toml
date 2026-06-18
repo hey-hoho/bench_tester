@@ -1,0 +1,17 @@
+[run]
+concurrency = [3, 5, 10]
+total_requests = 1000
+timeout_seconds = 30
+retries = 0
+pause_seconds_between_levels = 60
+output_dir = "reports/http_login"
+
+[target]
+type = "http"
+
+[target.http]
+method = "POST"
+url = "http://10.3.70.214:6001/api/v1/auth/login"
+headers = { accept = "application/json", "Content-Type" = "application/json" }
+body_type = "json"
+body = { username = "string", password = "string", captcha_id = "string", captcha = "string" }
